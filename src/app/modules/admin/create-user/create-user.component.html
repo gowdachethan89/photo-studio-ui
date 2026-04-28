@@ -1,0 +1,18 @@
+<div class="section">
+  <h2>➕ Create User</h2>
+
+  <div style="max-width: 400px; display: flex; flex-direction: column; gap: 12px;">
+    
+    <input type="text" [(ngModel)]="user.username" placeholder="Username" />
+
+    <input type="password" [(ngModel)]="user.password" placeholder="Password" />
+
+    <select [(ngModel)]="user.role">
+      <option value="CUSTOMER">CUSTOMER</option>
+      <option value="ADMIN">ADMIN</option>
+    </select>
+
+    <button (click)="createUser()">Create User</button>
+
+  </div>
+</div>

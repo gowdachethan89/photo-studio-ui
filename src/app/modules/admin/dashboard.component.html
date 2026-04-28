@@ -1,0 +1,41 @@
+<div class="layout">
+  
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <h2 class="logo">📸 PhotoStudio</h2>
+
+    <nav>
+      <a routerLink="/admin/dashboard" routerLinkActive="active">📊 Dashboard</a>
+      <a routerLink="/admin/users" routerLinkActive="active">👥 Users</a>
+      <a routerLink="/admin/create-user" routerLinkActive="active">➕ Create User</a>
+      <a routerLink="/admin/albums" routerLinkActive="active">📷 Albums</a>
+      <a routerLink="/admin/upload" routerLinkActive="active">⬆️ Upload</a>
+    </nav>
+
+    <button class="logout" (click)="logout()">🚪 Logout</button>
+  </aside>
+
+  <!-- MAIN AREA -->
+  <div class="main">
+    
+    <!-- HEADER -->
+    <header class="header">
+      <div>
+        <h3>Admin Dashboard</h3>
+        <span>Welcome, {{ adminName }}</span>
+      </div>
+
+      <div class="role">
+        Role: <strong>{{ adminRole }}</strong>
+      </div>
+    </header>
+
+    <!-- 🔥 THIS IS THE KEY -->
+   <div class="content">
+  <div class="page-container">
+    <router-outlet></router-outlet>
+  </div>
+</div>
+
+  </div>
+</div>

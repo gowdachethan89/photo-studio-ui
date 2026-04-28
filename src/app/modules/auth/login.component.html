@@ -1,0 +1,43 @@
+<div class="login-shell">
+  <section class="login-card">
+    <div class="login-brand">
+      <div class="login-logo">PhotoStudio</div>
+      <p class="login-subtitle">Secure access for the Photo Studio dashboard.</p>
+    </div>
+
+    <form (ngSubmit)="login()" autocomplete="on">
+      <div class="field">
+        <label for="username">Username</label>
+        <input
+          id="username"
+          name="username"
+          type="text"
+          [(ngModel)]="username"
+          placeholder="Enter your username"
+          autocomplete="username"
+        />
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          name="password"
+          type="password"
+          [(ngModel)]="password"
+          placeholder="Enter your password"
+          autocomplete="current-password"
+        />
+      </div>
+
+      <div class="actions">
+        <button type="submit" [disabled]="isLoading || !username || !password">
+          {{ isLoading ? 'Signing in...' : 'Sign in' }}
+        </button>
+      </div>
+
+      <div class="error" *ngIf="errorMessage">{{ errorMessage }}</div>
+      <p class="help">Need help? Contact your studio administrator.</p>
+    </form>
+  </section>
+</div>

@@ -1,0 +1,180 @@
+<div class="gallery-page"
+     (dragover)="onDragOver($event)"
+     (drop)="onDrop($event)"
+     (dragleave)="onDragLeave($event)">
+
+  <!-- ================= HEADER ================= -->
+  <div class="gallery-header">
+
+    <div class="left-header">
+      <button class="back-btn" (click)="goBack()">← Back</button>
+
+      <div class="header-text">
+        <h2>📸 Album Gallery</h2>
+        <p>View and manage uploaded photos</p>
+      </div>
+    </div>
+
+    <!-- ================= UPLOAD BUTTON ================= -->
+    <div class="upload-wrapper">
+
+      <button class="upload-fab" (click)="openUploadModal()">
+
+        <mat-icon>cloud_upload</mat-icon>
+
+        <div class="upload-text">
+          <span class="title">Upload</span>
+          <span class="subtitle">Photos & Videos</span>
+        </div>
+
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- ================= DROP OVERLAY ================= -->
+  <div class="drop-zone-overlay" *ngIf="isDragging">
+    <div class="drop-box">
+      <mat-icon>cloud_upload</mat-icon>
+      <h2>Drop files to upload</h2>
+      <p>Release to start uploading photos</p>
+    </div>
+  </div>
+
+  <!-- ================= PHOTO GRID ================= -->
+  <div class="photo-grid-container">
+
+    <ng-container *ngIf="photos$ | async as photos">
+
+      <!-- EMPTY STATE -->
+      <div *ngIf="photos.length === 0" class="empty-state">
+        <div class="empty-icon">🖼️</div>
+        <h3>No photos yet</h3>
+        <p>Start uploading your memories</p>
+      </div>
+
+      <!-- GRID -->
+      <div *ngIf="photos.length > 0" class="photo-grid">
+
+        <div class="photo-card"
+             *ngFor="let photo of photos; let i = index">
+
+          <div class="image-wrapper" (click)="openPhoto(i)">
+            <img [src]="photoUrl(photo)"
+                 loading="lazy"
+                 decoding="async"
+                 alt="photo" />
+          </div>
+
+          <div class="photo-footer">
+
+            <div class="photo-label">
+              {{ photo.fileName }}
+            </div>
+
+            <button class="icon-btn"
+                    (click)="downloadPhoto(photo); $event.stopPropagation()">
+              <mat-icon>download</mat-icon>
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </ng-container>
+
+  </div>
+
+</div>
+
+<!-- ================= FLOATING UPLOAD QUEUE ================= -->
+<div class="upload-queue" *ngIf="uploadQueue.length > 0">
+
+  <div class="queue-header">
+    Uploading {{ uploadQueue.length }} file(s)
+  </div>
+
+  <div class="queue-item"
+       *ngFor="let item of uploadQueue">
+
+    <div class="file-name">
+      {{ item.file.name }}
+    </div>
+
+    <div class="progress-bar">
+      <div class="progress"
+           [style.width.%]="item.progress"></div>
+    </div>
+
+    <mat-icon class="status-icon"
+               *ngIf="item.status === 'done'">check_circle</mat-icon>
+
+    <mat-icon class="status-icon error"
+               *ngIf="item.status === 'error'">error</mat-icon>
+
+  </div>
+
+</div>
+
+<!-- ================= IMAGE MODAL ================= -->
+<div class="image-modal"
+     *ngIf="selectedIndex !== -1"
+     (click)="closePhoto()">
+
+  <button class="close-btn"
+          (click)="closePhoto(); $event.stopPropagation()">
+    ✕
+  </button>
+
+  <button class="nav-btn left"
+          (click)="prevPhoto(); $event.stopPropagation()"
+          *ngIf="selectedIndex > 0">
+    ←
+  </button>
+
+  <img [src]="photoUrl(currentPhoto())"
+       class="modal-image"
+       (click)="$event.stopPropagation()"
+       (wheel)="onWheel($event)"
+       (mousedown)="startDrag($event)"
+       (mousemove)="onDrag($event)"
+       (mouseup)="stopDrag()"
+       (mouseleave)="stopDrag()"
+       (dblclick)="resetZoom()"
+       [style.transform]="transformStyle" />
+
+  <button class="nav-btn right"
+          (click)="nextPhoto(); $event.stopPropagation()"
+          *ngIf="selectedIndex < photosList.length - 1">
+    →
+  </button>
+
+  <div class="slideshow-controls"
+       (click)="$event.stopPropagation()">
+
+    <button *ngIf="!isPlaying" (click)="startSlideshow()">
+      ▶️ Play
+    </button>
+
+    <button *ngIf="isPlaying" (click)="stopSlideshow()">
+      ⏸ Pause
+    </button>
+
+  </div>
+
+  <div class="image-counter">
+    {{ selectedIndex + 1 }} / {{ photosList.length }}
+  </div>
+
+</div>
+
+<!-- ================= UPLOAD MODAL ================= -->
+<app-upload-modal
+  *ngIf="isUploadModalOpen"
+  [albumId]="albumId"
+  (closed)="closeUploadModal()"
+  (uploaded)="onUploaded()">
+</app-upload-modal>

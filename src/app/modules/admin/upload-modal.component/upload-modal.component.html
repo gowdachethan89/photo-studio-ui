@@ -1,0 +1,61 @@
+<div class="upload-backdrop" (click)="close()">
+
+  <div class="upload-modal" (click)="$event.stopPropagation()">
+
+    <!-- HEADER -->
+    <div class="upload-header">
+      <h3>Upload Photos</h3>
+      <button class="close-btn" (click)="close()">✕</button>
+    </div>
+
+    <!-- DROP AREA -->
+    <div class="drop-zone"
+         (dragover)="onDragOver($event)"
+         (drop)="onDrop($event)"
+         (click)="fileInput.click()">
+
+      <input type="file"
+             multiple
+             hidden
+             #fileInput
+             (change)="onFileSelect($event)">
+
+      <div class="drop-content">
+        <mat-icon>cloud_upload</mat-icon>
+        <p>Drag & drop photos here</p>
+        <span>or click to browse</span>
+      </div>
+
+    </div>
+
+    <!-- UPLOAD LIST -->
+    <div class="upload-list" *ngIf="queue.length">
+
+      <div class="upload-item" *ngFor="let item of queue">
+
+        <!-- thumbnail -->
+        <img [src]="item.preview" />
+
+        <!-- details -->
+        <div class="info">
+          <div class="name">{{ item.file.name }}</div>
+
+          <div class="progress-bar">
+            <div class="fill"
+                 [style.width.%]="item.progress"></div>
+          </div>
+
+          <div class="status">
+            <span *ngIf="item.status === 'uploading'">Uploading...</span>
+            <span *ngIf="item.status === 'done'">✔ Done</span>
+            <span *ngIf="item.status === 'error'">❌ Failed</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

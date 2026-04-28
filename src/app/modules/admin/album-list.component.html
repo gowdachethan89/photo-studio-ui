@@ -1,0 +1,83 @@
+<div class="albums-page">
+
+  <!-- HEADER -->
+  <div class="albums-header">
+
+    <div>
+      <h2>📷 Albums</h2>
+      <p *ngIf="userId">User ID: {{ userId }}</p>
+    </div>
+
+    <div class="create-box">
+      <input
+        type="text"
+        [(ngModel)]="albumName"
+        placeholder="New album name"
+      />
+
+     <button
+  type="button"
+  class="button-primary"
+  (click)="createAlbum()"
+  [disabled]="isCreating || !albumName.trim()"
+  style="padding: 8px 16px; min-width: 140px;"
+>
+  <span *ngIf="!isCreating">Create Album</span>
+
+  <span *ngIf="isCreating" style="display:flex; align-items:center; gap:8px;">
+    <div class="spinner"></div>
+    Creating...
+  </span>
+</button>
+    </div>
+
+  </div>
+
+  <!-- CONTENT -->
+  <ng-container *ngIf="albums$ | async as albums">
+
+    <div *ngIf="albums.length === 0" class="empty-state">
+      📁 No albums yet. Create your first album.
+    </div>
+
+    <div class="album-grid" *ngIf="albums.length > 0">
+
+      <div class="album-card"
+           *ngFor="let album of albums"
+           (click)="openAlbum(album.id)">
+
+        <!-- COVER -->
+        <div class="album-cover-wrapper">
+
+          <img *ngIf="album.photos?.length"
+               [src]="'http://localhost:8080' + album.photos?.[0]?.url"
+               class="album-cover" />
+
+          <div *ngIf="!album.photos?.length" class="album-fallback">
+            📁
+          </div>
+
+          <!-- HOVER ACTION -->
+          <div class="album-overlay">
+            <button>Open</button>
+          </div>
+
+        </div>
+
+        <!-- INFO -->
+        <div class="album-info">
+          <h4>{{ album.name }}</h4>
+
+          <div class="album-meta">
+            <span>📅 {{ album.eventDate }}</span>
+            <span>🖼 {{ album.photos?.length || 0 }} photos</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </ng-container>
+
+</div>
