@@ -30,7 +30,7 @@ export class AlbumGalleryComponent implements OnDestroy {
   photosList: any[] = [];
 
   selectedIndex = -1;
-  baseUrl = 'http://localhost:8080';
+  baseUrl = 'https://studio-backend-gq47.onrender.com';
   albumId!: number;
 
   // ===================== SLIDESHOW =====================

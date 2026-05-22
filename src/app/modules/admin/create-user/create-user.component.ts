@@ -25,7 +25,7 @@ export class CreateUserComponent {
       return;
     }
 
-    this.http.post('http://localhost:8080/auth/register', this.user)
+    this.http.post('https://studio-backend-gq47.onrender.com/auth/register', this.user)
       .subscribe({
         next: () => {
           alert('User created successfully');

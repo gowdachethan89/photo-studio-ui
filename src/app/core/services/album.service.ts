@@ -76,7 +76,7 @@ export class AlbumService {
 
 downloadPhoto(photoId: number): Observable<Blob> {
   return this.http.get(
-    `http://localhost:8080/files/photos/${photoId}/download`,
+    `https://studio-backend-gq47.onrender.com/files/photos/${photoId}/download`,
     { responseType: 'blob' }
   );
 }
@@ -89,7 +89,7 @@ uploadPhotos(albumId: number, files: File[]) {
   });
 
   return this.http.post(
-    `http://localhost:8080/files/upload/${albumId}`,
+    `https://studio-backend-gq47.onrender.com/files/upload/${albumId}`,
     formData
   );
 }

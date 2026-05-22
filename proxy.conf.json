@@ -1,11 +1,11 @@
 {
   "/admin": {
-    "target": "http://localhost:8080",
+    "target": "https://studio-backend-gq47.onrender.com",
     "secure": false,
     "changeOrigin": true
   },
   "/auth": {
-    "target": "http://localhost:8080",
+    "target": "https://studio-backend-gq47.onrender.com",
     "secure": false,
     "changeOrigin": true
   }

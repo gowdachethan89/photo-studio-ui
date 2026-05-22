@@ -50,7 +50,7 @@
         <div class="album-cover-wrapper">
 
           <img *ngIf="album.photos?.length"
-               [src]="'http://localhost:8080' + album.photos?.[0]?.url"
+               [src]="'https://studio-backend-gq47.onrender.com' + album.photos?.[0]?.url"
                class="album-cover" />
 
           <div *ngIf="!album.photos?.length" class="album-fallback">
